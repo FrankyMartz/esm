@@ -112,3 +112,6 @@ poetry.lock
 **/node_modules
 **/npm-debug.log
 build
+.yarnrc.yml
+.yarn
+identifier.sqlite
