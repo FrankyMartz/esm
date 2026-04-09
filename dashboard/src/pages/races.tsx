@@ -4,7 +4,9 @@ import {
   List,
   NumberField,
   ReferenceField,
+  ReferenceManyField,
   Show,
+  SimpleShowLayout,
   TabbedShowLayout,
   TextField,
   UrlField,
@@ -65,13 +67,58 @@ export const RaceShow = () => (
         <TextField source="sprint_time" />
       </TabbedShowLayout.Tab>
       <TabbedShowLayout.Tab label="circuit" path="circuit">
-        <div>Please add information about the circuit used in this race!</div>
+        <ReferenceField source="circuit_id" reference="circuits" link="show">
+          <SimpleShowLayout>
+            <TextField source="name" />
+            <TextField source="location" />
+            <TextField source="country" />
+            <NumberField source="lat" label="Latitude" />
+            <NumberField source="lng" label="Longitude" />
+            <NumberField source="alt" label="Altitude (m)" />
+            <UrlField source="url" />
+          </SimpleShowLayout>
+        </ReferenceField>
       </TabbedShowLayout.Tab>
       <TabbedShowLayout.Tab label="drivers" path="drivers">
-        <div>Please add information about the drivers in this race!</div>
+        <ReferenceManyField reference="results" target="race_id">
+          <DataTable>
+            <DataTable.Col source="position" />
+            <DataTable.Col source="driver_id" label="Driver">
+              <ReferenceField
+                source="driver_id"
+                reference="drivers"
+                link="show"
+              />
+            </DataTable.Col>
+            <DataTable.Col source="constructor_id" label="Constructor">
+              <ReferenceField
+                source="constructor_id"
+                reference="constructors"
+                link="show"
+              />
+            </DataTable.Col>
+            <DataTable.NumberCol source="grid" />
+            <DataTable.NumberCol source="points" />
+            <DataTable.NumberCol source="laps" />
+            <DataTable.Col source="time" />
+            <DataTable.Col source="fastest_lap_time" label="Fastest Lap" />
+          </DataTable>
+        </ReferenceManyField>
       </TabbedShowLayout.Tab>
-      <TabbedShowLayout.Tab label="contructors" path="contructors">
-        <div>Please add information about the contructors in this race!</div>
+      <TabbedShowLayout.Tab label="constructors" path="constructors">
+        <ReferenceManyField reference="constructor_results" target="race_id">
+          <DataTable>
+            <DataTable.Col source="constructor_id" label="Constructor">
+              <ReferenceField
+                source="constructor_id"
+                reference="constructors"
+                link="show"
+              />
+            </DataTable.Col>
+            <DataTable.NumberCol source="points" />
+            <DataTable.Col source="status" />
+          </DataTable>
+        </ReferenceManyField>
       </TabbedShowLayout.Tab>
     </TabbedShowLayout>
   </Show>
