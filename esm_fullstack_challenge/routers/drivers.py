@@ -4,7 +4,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 
 from esm_fullstack_challenge.models import AutoGenModels
-from esm_fullstack_challenge.routers.utils import  (
+from esm_fullstack_challenge.routers.utils import (
     get_route_list_function,
     get_route_id_function,
     get_route_create_function,

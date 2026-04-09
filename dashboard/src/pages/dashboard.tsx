@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Card from "@mui/material/Card";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
@@ -16,7 +16,7 @@ import {
 
 import { API_BASE_URL } from "../utils/common";
 
-const httpClient = async (url, options = {}) => {
+const httpClient = async (url: string, options = {}) => {
   const { status, headers, body, json } = await fetchUtils.fetchJson(
     url,
     options,
@@ -25,19 +25,19 @@ const httpClient = async (url, options = {}) => {
 };
 
 const TopDriversByWins = () => {
-  const query = {
-    range: "[0, 9]",
-  };
-  const url = `${API_BASE_URL}/dashboard/top_drivers_by_wins?${stringify(query)}`;
-  const options = {
-    method: "GET",
-    headers: new Headers({
-      Accept: "application/json",
-    }),
-  };
-  const [data, setData] = useState(null);
+  const [data, setData] = useState();
   useEffect(() => {
-    httpClient(url, options).then(({ headers, json }) => {
+    const query = {
+      range: "[0, 9]",
+    };
+    const url = `${API_BASE_URL}/dashboard/top_drivers_by_wins?${stringify(query)}`;
+    const options = {
+      method: "GET",
+      headers: new Headers({
+        Accept: "application/json",
+      }),
+    };
+    httpClient(url, options).then(({ json }) => {
       setData(json);
     });
   }, []);

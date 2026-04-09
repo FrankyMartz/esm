@@ -1,10 +1,14 @@
 import {
+  Create,
   DataTable,
   DateField,
+  Edit,
   List,
   Show,
+  SimpleForm,
   SimpleShowLayout,
   TextField,
+  TextInput,
   UrlField,
 } from "react-admin";
 
@@ -33,7 +37,7 @@ export const DriverShow = () => (
     <SimpleShowLayout>
       <TextField source="id" />
       <TextField source="driver_ref" />
-      <DateField source="number" />
+      <TextField source="number" />
       <TextField source="code" />
       <TextField source="forename" />
       <TextField source="surname" />
@@ -42,4 +46,34 @@ export const DriverShow = () => (
       <UrlField source="url" />
     </SimpleShowLayout>
   </Show>
+);
+
+export const DriverEdit = () => (
+  <Edit>
+    <SimpleForm>
+      <TextInput source="driver_ref" />
+      <TextInput source="number" />
+      <TextInput source="code" />
+      <TextInput source="forename" />
+      <TextInput source="surname" />
+      <TextInput source="dob" />
+      <TextInput source="nationality" />
+      <TextInput source="url" />
+    </SimpleForm>
+  </Edit>
+);
+
+export const DriverCreate = () => (
+  <Create>
+    <SimpleForm>
+      <TextInput source="driver_ref" />
+      <TextInput source="number" />
+      <TextInput source="code" />
+      <TextInput source="forename" />
+      <TextInput source="surname" />
+      <TextInput source="dob" />
+      <TextInput source="nationality" />
+      <TextInput source="url" />
+    </SimpleForm>
+  </Create>
 );

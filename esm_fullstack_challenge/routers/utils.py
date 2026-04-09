@@ -1,6 +1,6 @@
 import sqlite3
 from functools import lru_cache
-from typing import Callable, List
+from typing import Callable
 
 import pandas as pd
 from fastapi import (
@@ -76,7 +76,6 @@ def get_route_list_function(table: str, table_model: BaseModel) -> Callable:
             f'{table} {cqp.offset}-{cqp.offset + len(data) - 1}/{count}'
 
         return data
-
     return route_func_list_all
 
 
@@ -104,9 +103,7 @@ def get_route_id_function(table: str, table_model: BaseModel) -> Callable:
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=f'Item with id={id} does not exist!'
             )
-
     return route_id_function
-
 
 
 def get_route_create_function(
@@ -152,7 +149,6 @@ def get_route_create_function(
             )
             row = cur.fetchone()
         return table_model(**row)
-
     return route_create_function
 
 
@@ -202,7 +198,6 @@ def get_route_update_function(
             )
             row = cur.fetchone()
         return table_model(**row)
-
     return route_update_function
 
 
@@ -238,5 +233,4 @@ def get_route_delete_function(
                 f'DELETE FROM {table} WHERE {id_col} = ?;', (id,)
             )
         return item
-
     return route_delete_function
