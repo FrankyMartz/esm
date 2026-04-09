@@ -84,7 +84,7 @@ def get_route_id_function(table: str, table_model: BaseModel) -> Callable:
         with db.get_connection() as conn:
             conn.row_factory = sqlite3.Row
             cur = conn.cursor()
-            cur.execute(f'SELECT * FROM {table} WHERE {id_col} = {id};')
+            cur.execute(f'SELECT * FROM {table} WHERE {id_col} = ?;', (id,))
             item = cur.fetchone()
         if item:
             return table_model(**item)
