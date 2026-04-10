@@ -1,5 +1,23 @@
-# ESM FullStack Challenge
-Challenge for ESM FullStack candidates
+# ESM FullStack
+
+## Franky Notes:
+
+### Tasks Completed
+- [x] 1.Drivers CRUD (Create, Update, Delete) with full backend + frontend implementation
+- [x] 2.Races tabbed detail view (circuit, drivers, constructors) with lazy-loaded tabs
+- [x] 3.Dashboard analytics with two agency-relevant Plotly visualizations
+- [x] 5.Incremental improvements:
+  - fixed SQL injection in GET-by-ID
+  - fixed hardcoded DB path
+  - fixed `DateField`/`TextField` bug
+  - fixed "contructors" typo
+  - refactored CRUD into reusable factory functions
+
+### Recommendations
+- **No DB constraints** — No table defines `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, or `UNIQUE` constraints. This means no referential integrity enforcement, no index on ID columns, and `id` is not auto-incrementing (`INTEGER` vs `INTEGER PRIMARY KEY`). Adding constraints would prevent orphaned records and improve query performance.
+- **No Migration Framework** — There is no migration framework. Schema changes are unversioned and the `init-db` script rebuilds from scratch. A migration tool would enable safe, incremental schema evolution in production.
+- **SQL injection in query builder** — `db/utils.py` interpolates filter values directly into SQL strings. The CRUD factory functions use parameterized queries, but the list endpoints and dashboard queries pass through the vulnerable `query_builder`. Adopting parameterized queries throughout (or an ORM) would close this.
+- **Auto-generated models lack validation** — Models are inferred from pandas dtypes at startup, so all fields are required, unvalidated, and lack type specificity (e.g., dates are `str` not `date`). Hand-authored models for core entities would improve API documentation and input validation.
 
 ## Overview:
 You are tasked with updating a Formula One Web App. The backend is written in Python (FastAPI), the frontend is written in JavaScript (React-Admin), and the underlying data is housed in a SQLite DB. There are multiple ways to complete this assessment, but we ask that you update both the frontend and backend so that we can comprehensively assess the skills required for this role. Please select one (or more) of the following options to complete:

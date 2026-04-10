@@ -172,8 +172,8 @@ export const Dashboard = () => (
             Constructor Competitiveness
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-            Visualizes team performance trends over the past decade — essential
-            for advising clients on team placement and identifying ascending
+            Visualizes team performance trends over the past decade — help
+            advise clients on team placement and identifying ascending
             organizations.
           </Typography>
           <ConstructorCompetitiveness />
