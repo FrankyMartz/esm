@@ -57,20 +57,90 @@ const TopDriversByWins = () => {
   return null;
 };
 
-const BasicChart = () => {
+interface DriverTrajectoryRow {
+  driver_name: string;
+  year: number;
+  points_per_race: number;
+}
+
+const DriverPerformanceTrajectory = () => {
+  const [data, setData] = useState<DriverTrajectoryRow[]>([]);
+  useEffect(() => {
+    const query = { range: "[0, 999]" };
+    const url = `${API_BASE_URL}/dashboard/driver_performance_trajectory?${stringify(query)}`;
+    httpClient(url).then(({ json }) => setData(json as DriverTrajectoryRow[]));
+  }, []);
+
+  if (data.length === 0) return null;
+
+  const drivers = [...new Set(data.map((d) => d.driver_name))];
+  const traces = drivers.map((name) => {
+    const rows = data.filter((d) => d.driver_name === name);
+    return {
+      x: rows.map((r) => r.year),
+      y: rows.map((r) => r.points_per_race),
+      type: "scatter" as const,
+      mode: "lines+markers" as const,
+      name,
+    };
+  });
+
   return (
     <Plot
-      data={[
-        {
-          x: [1, 2, 3],
-          y: [2, 6, 3],
-          type: "scatter",
-          mode: "lines+markers",
-          marker: { color: "red" },
-        },
-        { type: "bar", x: [1, 2, 3], y: [2, 5, 3] },
-      ]}
-      layout={{ title: { text: "A Fancy Plot" } }}
+      data={traces}
+      layout={{
+        xaxis: { title: { text: "Season" }, dtick: 1 },
+        yaxis: { title: { text: "Points per Race" } },
+        legend: { orientation: "h", y: -0.2 },
+        margin: { t: 10 },
+        autosize: true,
+      }}
+      useResizeHandler
+      style={{ width: "100%", height: "400px" }}
+    />
+  );
+};
+
+interface ConstructorRow {
+  constructor_name: string;
+  year: number;
+  season_points: number;
+}
+
+const ConstructorCompetitiveness = () => {
+  const [data, setData] = useState<ConstructorRow[]>([]);
+  useEffect(() => {
+    const query = { range: "[0, 999]" };
+    const url = `${API_BASE_URL}/dashboard/constructor_competitiveness?${stringify(query)}`;
+    httpClient(url).then(({ json }) => setData(json as ConstructorRow[]));
+  }, []);
+
+  if (data.length === 0) return null;
+
+  const constructors = [...new Set(data.map((d) => d.constructor_name))];
+  const traces = constructors.map((name) => {
+    const rows = data.filter((d) => d.constructor_name === name);
+    return {
+      x: rows.map((r) => r.year),
+      y: rows.map((r) => r.season_points),
+      type: "scatter" as const,
+      mode: "lines+markers" as const,
+      name,
+    };
+  });
+
+  return (
+    <Plot
+      data={traces}
+      layout={{
+        xaxis: { title: { text: "Season" }, dtick: 1 },
+        yaxis: { title: { text: "Season Points" } },
+        legend: { orientation: "h", y: -0.2 },
+        margin: { t: 10 },
+        autosize: true,
+      }}
+      useResizeHandler
+      style={{ width: "100%", height: "400px" }}
     />
   );
 };
@@ -79,15 +149,34 @@ export const Dashboard = () => (
   <Card sx={{ m: 2, p: 2 }}>
     <Title title="F1 Dashboard" />
     <Box sx={{ flexGrow: 1 }}>
-      <Grid container spacing={2}>
+      <Grid container spacing={4}>
         <Grid size={6}>
-          <Typography variant="h4" gutterBottom sx={{ textAlign: "left" }}>
+          <Typography variant="h5" gutterBottom>
             Top Drivers by Wins
           </Typography>
           <TopDriversByWins />
         </Grid>
         <Grid size={6}>
-          <BasicChart />
+          <Typography variant="h5" gutterBottom>
+            Driver Performance Trajectory
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            Tracks points-per-race efficiency across seasons for top active
+            drivers — a key indicator of talent trajectory and contract timing
+            for athlete representation.
+          </Typography>
+          <DriverPerformanceTrajectory />
+        </Grid>
+        <Grid size={12}>
+          <Typography variant="h5" gutterBottom>
+            Constructor Competitiveness
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            Visualizes team performance trends over the past decade — essential
+            for advising clients on team placement and identifying ascending
+            organizations.
+          </Typography>
+          <ConstructorCompetitiveness />
         </Grid>
       </Grid>
     </Box>
